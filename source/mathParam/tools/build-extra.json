@@ -1,0 +1,16 @@
+{
+  "hidden-imports": [
+    "SALib.sample.morris",
+    "SALib.analyze.morris",
+    "pandas",
+    "matplotlib",
+    "matplotlib.backends.backend_agg",
+    "multiprocess",
+    "dill",
+    "contourpy",
+    "cycler",
+    "fontTools",
+    "kiwisolver",
+    "pyparsing"
+  ]
+}

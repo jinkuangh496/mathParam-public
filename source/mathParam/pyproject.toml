@@ -1,0 +1,56 @@
+[project]
+name = "zgxpy-app-8d128e33fe"
+version = "1.4.0.0"
+description = "mathParam"
+requires-python = "==3.12.10"
+dependencies = [
+    "atomicwrites==1.4.1",
+    "cryptography==51.0.1",
+    "numpy==2.5.5",
+    "salib==1.6.0",
+    "scipy==1.18.1",
+    "tksheet==7.6.0",
+    "zgxpy-py880",
+]
+
+[project.optional-dependencies]
+excel = ["openpyxl>=3.1.5,<4", "pywin32>=311; sys_platform == 'win32'"]
+pandas = ["pandas>=3.0.1,<4", "numpy>=2,<3"]
+polars = ["polars>=1,<2"]
+word = ["python-docx>=1.2,<2", "docxtpl>=0.20,<1"]
+tksheet = ["tksheet>=7.6,<8"]
+web = ["tkwebview>=0.3,<1; sys_platform == 'win32'"]
+
+[tool.uv]
+package = false
+default-groups = []
+environments = ["sys_platform == 'win32'"]
+
+[tool.uv.workspace]
+members = []
+
+[tool.uv.sources]
+zgxpy-py880 = { path = "__py880", editable = true }
+
+[dependency-groups]
+build-pyinstaller = ["pyinstaller>=6.16,<7", "PyYAML>=6,<7"]
+build-nuitka = ["nuitka>=2.7,<5", "ordered-set>=4.1,<5", "zstandard>=0.23,<1", "packaging>=24", "PyYAML>=6,<7"]
+
+[tool.py880-ttkb]
+managed-project = true
+library-update = "auto"
+template = "code880_temp_v6.0"
+template-version = "6.0.7"
+project-preset = "single"
+entry = "src/main.py"
+builder = "nuitka"
+exe-name = "mathParam"
+exe-name-with-version = false
+exe-version = "1.4.0.0"
+project-version-source = "project"
+exe-icon = "resources/app-icons/app-ba90b71ae2c595e1.ico"
+resources = ["resources"]
+onefile = false
+console = false
+win7-compatible = false
+

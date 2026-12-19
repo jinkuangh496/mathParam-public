@@ -1,0 +1,280 @@
+"""Execute the pinned AI Feynman 2.0 source in an isolated working directory."""
+
+import os
+import sys
+
+
+def extended_path(path):
+    path = os.path.abspath(path)
+    if path.startswith("\\\\?\\"):
+        return path
+    if path.startswith("\\\\"):
+        return "\\\\?\\UNC\\" + path[2:]
+    return "\\\\?\\" + path
+
+
+# Embedded Python may report ordinary sys.path entries even when its executable
+# was launched using an extended path. Apply the prefix before importing _ctypes
+# or any other extension module, as well as before Torch loads its own DLLs.
+sys.path[:] = [extended_path(entry) if os.path.isabs(entry) else entry for entry in sys.path]
+
+import ctypes as c
+from ctypes import wintypes as w
+import importlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+from time import sleep
+from types import SimpleNamespace
+
+
+def bind_process_tree(name=None):
+    """Kill native descendants if this process is stopped or exits unexpectedly."""
+    class BasicLimits(c.Structure):
+        _fields_ = [
+            ("process_time", c.c_int64), ("job_time", c.c_int64), ("flags", w.DWORD),
+            ("min_working", c.c_size_t), ("max_working", c.c_size_t), ("active_limit", w.DWORD),
+            ("affinity", c.c_size_t), ("priority", w.DWORD), ("scheduling", w.DWORD),
+        ]
+
+    class ExtendedLimits(c.Structure):
+        _fields_ = [("basic", BasicLimits), ("io", c.c_uint64 * 6), ("memory", c.c_size_t * 4)]
+
+    kernel = c.WinDLL("kernel32", use_last_error=True)
+    kernel.OpenJobObjectW.argtypes = [w.DWORD, w.BOOL, w.LPCWSTR]
+    kernel.OpenJobObjectW.restype = w.HANDLE
+    kernel.CreateJobObjectW.argtypes = [w.LPVOID, w.LPCWSTR]
+    kernel.CreateJobObjectW.restype = w.HANDLE
+    kernel.SetInformationJobObject.argtypes = [w.HANDLE, c.c_int, w.LPVOID, w.DWORD]
+    kernel.AssignProcessToJobObject.argtypes = [w.HANDLE, w.HANDLE]
+    kernel.GetCurrentProcess.restype = w.HANDLE
+    kernel.CloseHandle.argtypes = [w.HANDLE]
+    if name:
+        handle = kernel.OpenJobObjectW(1, False, name)  # JOB_OBJECT_ASSIGN_PROCESS
+        if not handle:
+            raise c.WinError(c.get_last_error())
+        try:
+            if not kernel.AssignProcessToJobObject(handle, kernel.GetCurrentProcess()):
+                raise c.WinError(c.get_last_error())
+        finally:
+            kernel.CloseHandle(handle)
+        return
+    handle = kernel.CreateJobObjectW(None, None)
+    if not handle:
+        raise c.WinError(c.get_last_error())
+    limits = ExtendedLimits()
+    limits.basic.flags = 0x2000  # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+    if not (kernel.SetInformationJobObject(handle, 9, c.byref(limits), c.sizeof(limits))
+            and kernel.AssignProcessToJobObject(handle, kernel.GetCurrentProcess())):
+        error = c.WinError(c.get_last_error())
+        kernel.CloseHandle(handle)
+        raise error
+    # Windows closes the non-inherited handle when this worker exits.
+
+
+def save_checkpoint(frontier):
+    # The parent can recover the root Pareto frontier if the deadline interrupts
+    # a later output transform, neural fit, or recursive decomposition.
+    values = [str(row[2]) for row in frontier.get_pareto_points() if row[2] is not None]
+    Path("checkpoint.tmp").write_text(json.dumps(values, ensure_ascii=True), encoding="ascii")
+    for attempt in range(5):
+        try:
+            os.replace("checkpoint.tmp", "checkpoint.json")
+            break
+        except PermissionError:
+            # The parent may be reading the last completed snapshot on Windows.
+            if attempt < 4:
+                sleep(0.01)
+
+
+def status(stage, kind, number=None):
+    Path("status.tmp").write_text(json.dumps({
+        "stage": stage, "kind": kind, "number": number,
+    }), encoding="ascii")
+    os.replace("status.tmp", "status.json")
+
+
+def configure_import_paths(upstream):
+    sys.path.insert(0, extended_path(upstream))
+
+
+def probe(upstream):
+    configure_import_paths(upstream)
+    stage = "numpy_import"
+    try:
+        status(stage, "starting")
+        importlib.import_module("numpy")
+        stage = "torch_import"
+        status(stage, "starting")
+        importlib.import_module("torch")
+        stage = "upstream_import"
+        status(stage, "starting")
+        importlib.import_module("aifeynman.S_run_aifeynman")
+    except Exception as error:
+        status(stage, type(error).__name__, getattr(error, "winerror", None))
+        return 1
+    return 0
+
+
+class _TrainingTorch:
+    """Keep the final checkpoint requested by the pinned training loop."""
+
+    def __init__(self, torch):
+        self._torch = torch
+        self._checkpoint = None
+
+    def __getattr__(self, name):
+        return getattr(self._torch, name)
+
+    def save(self, *args, **kwargs):
+        self._checkpoint = args, kwargs
+
+    def save_checkpoint(self):
+        if self._checkpoint is not None:
+            args, kwargs = self._checkpoint
+            self._torch.save(*args, **kwargs)
+
+
+def execute(upstream, native, bf_try_time, polyfit_deg, nn_epochs):
+    configure_import_paths(upstream)
+    status("numpy_import", "starting")
+    import numpy as np
+    status("torch_import", "starting")
+    import torch
+
+    status("upstream_import", "starting")
+    engine = importlib.import_module("aifeynman.S_run_aifeynman")
+    decomposition = importlib.import_module("aifeynman.S_gradient_decomposition")
+    training = importlib.import_module("aifeynman.S_NN_train")
+    polynomial = importlib.import_module("aifeynman.S_polyfit")
+    polyfit_utils = importlib.import_module("aifeynman.S_polyfit_utils")
+    draw_samples = decomposition.draw_samples
+    train_network = engine.NN_train
+    evaluate_derivatives = engine.evaluate_derivatives
+
+    def best_polynomial(xs, y, max_degree):
+        # The coefficients have different shapes for each degree. Modern NumPy
+        # rejects the ragged array in upstream getBest before comparing errors.
+        fits = [polyfit_utils.multipolyfit(xs, y, degree) for degree in range(max_degree + 1)]
+        degree = int(np.argmin([error for _, error in fits]))
+        coefficients, error = fits[degree]
+        return coefficients, error, degree
+
+    polynomial.getBest = best_polynomial
+
+    def draw_with_native_index(x, y, model, subset, count, point=None):
+        # NumPy 1.x returns int32 for choice() on Windows. A Python int lets
+        # torch.tensor infer int64, which is also the dtype of torch.randint.
+        return draw_samples(x, y, model, subset, count, None if point is None else int(point))
+
+    decomposition.draw_samples = draw_with_native_index
+
+    def train_with_integer_epochs(pathdir, filename, epochs, **kwargs):
+        # On recursive branches upstream passes NN_epochs / 2 into range().
+        original_torch = training.torch
+        checkpoint = _TrainingTorch(original_torch)
+        training.torch = checkpoint
+        try:
+            model = train_network(pathdir, filename, max(1, int(epochs)), **kwargs)
+        finally:
+            training.torch = original_torch
+        # Upstream writes to one path after each epoch and only reads the
+        # resulting checkpoint after this call returns.
+        checkpoint.save_checkpoint()
+        return model
+
+    engine.NN_train = train_with_integer_epochs
+
+    def evaluate_cpu_derivatives(pathdir, filename, model):
+        # Upstream loads NumPy float64 inputs and only casts on its CUDA branch.
+        model.double()
+        try:
+            return evaluate_derivatives(pathdir, filename, model)
+        finally:
+            model.float()
+
+    engine.evaluate_derivatives = evaluate_cpu_derivatives
+    np.random.seed(42)
+    torch.manual_seed(42)
+    torch.set_num_threads(1)
+
+    for name in ("10ops.txt", "14ops.txt", "arity2templates.txt"):
+        shutil.copyfile(upstream / "aifeynman" / name, name)
+
+    # Absolute native executable paths avoid Windows PATH and cmd.exe lookup.
+    # Relative data/resource paths keep the Fortran I/O independent of the ANSI
+    # code page. Normalize upstream's hard-coded gradient-search limit, and
+    # preserve the shorter upstream constant-snapping search.
+    output_files = {"feynman_sr_mdl4": "results_comp.dat", "feynman_sr_mdl5": "results_gen_sym.dat"}
+
+    def run_native(command, *, timeout):
+        name = command[0]
+        try:
+            limit = min(timeout, bf_try_time) if name == "feynman_sr1" else bf_try_time
+            executable = native / f"{name}.exe"
+            result = subprocess.call([executable], executable=executable, timeout=limit)
+            if result:
+                status("native_search", "exit", result)
+                raise RuntimeError(f"Native AI Feynman command failed with code {result}")
+            return result
+        except OSError as error:
+            status("native_search", type(error).__name__, getattr(error, "winerror", None))
+            raise
+        finally:
+            # The upstream orchestration unconditionally loads these two files
+            # after a timed brute-force search even if no candidate was written.
+            if name in output_files:
+                Path(output_files[name]).touch()
+
+    for module_name in ("S_brute_force", "S_brute_force_number", "S_brute_force_comp", "S_brute_force_gen_sym"):
+        module = importlib.import_module(f"aifeynman.{module_name}")
+        module._get_resource = lambda name: name
+        module.subprocess = SimpleNamespace(call=run_native)
+
+    root_frontier = None
+    upstream_pareto = engine.ParetoSet
+
+    class RootPareto(upstream_pareto):
+        def add(self, point):
+            inserted = super().add(point)
+            if inserted:
+                save_checkpoint(self)
+            return inserted
+
+    def make_frontier():
+        nonlocal root_frontier
+        if root_frontier is None:
+            root_frontier = RootPareto()
+            return root_frontier
+        return upstream_pareto()
+
+    engine.ParetoSet = make_frontier
+    table = np.load("input.npy", allow_pickle=False)
+    np.savetxt("input.txt", table)
+    status("ready", "ok")
+    Path("ready").touch()
+    engine.run_aifeynman(
+        "./", "input.txt", bf_try_time, "14ops.txt", polyfit_deg=polyfit_deg,
+        NN_epochs=nn_epochs, test_percentage=0,
+    )
+    if root_frontier is not None:
+        save_checkpoint(root_frontier)
+
+
+if __name__ == "__main__":
+    probe_only = sys.argv[1] == "--probe"
+    stage = "job"
+    try:
+        arguments = 3 if probe_only else 6
+        bind_process_tree(sys.argv[arguments] if len(sys.argv) > arguments else None)
+        if probe_only:
+            sys.exit(probe(Path(sys.argv[2])))
+        stage = "startup"
+        execute(Path(sys.argv[1]), Path(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]))
+    except Exception as error:
+        state = json.loads(Path("status.json").read_text(encoding="ascii")) if Path("status.json").exists() else {}
+        if state.get("stage") != "native_search":
+            stage = "search" if Path("ready").is_file() else state.get("stage", stage)
+            status(stage, type(error).__name__, getattr(error, "winerror", None))
+        sys.exit(1)

@@ -1,0 +1,168 @@
+"""Private PySR worker, executed in its own Python and Julia environment."""
+
+import builtins
+import json
+import os
+from pathlib import Path
+import re
+import socket
+import struct
+import sys
+from importlib.metadata import PackageNotFoundError, version
+
+
+def publish(path, value):
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(value, allow_nan=False), encoding="utf-8")
+    temporary.replace(path)
+
+
+def configure_julia():
+    project = os.environ.get("PYTHON_JULIACALL_PROJECT")
+    executable = os.environ.get("PYTHON_JULIACALL_EXE")
+    if not project:
+        project = os.environ.get("PYTHON_JULIAPKG_PROJECT")
+    if not project:
+        if sys.prefix != sys.base_prefix:
+            project = Path(sys.prefix) / "julia_env"
+        else:
+            depot = os.environ.get("JULIA_DEPOT_PATH", "").split(os.pathsep, 1)[0]
+            project = Path(depot or Path.home() / ".julia") / "environments" / "pyjuliapkg"
+    project = Path(project).expanduser()
+    if not project.is_absolute() or not any(
+        (project / name).is_file() for name in ("Project.toml", "JuliaProject.toml")
+    ):
+        raise ValueError("unprepared project")
+    if not executable:
+        metadata = project / "pyjuliapkg" / "meta.json"
+        executable = json.loads(metadata.read_text(encoding="utf-8"))["executable"]
+    julia = Path(executable).expanduser()
+    if not julia.is_absolute() or not julia.is_file():
+        raise ValueError("unprepared Julia executable")
+    if not any(project.glob("*Manifest*.toml")):
+        raise ValueError("unprepared Julia manifest")
+    # Supplying both values bypasses JuliaPkg resolution and bootstrap in JuliaCall.
+    os.environ["PYTHON_JULIACALL_EXE"] = str(julia)
+    os.environ["PYTHON_JULIACALL_PROJECT"] = str(project)
+
+
+def block_python_network(event, args):
+    if os.name == "nt" and event == "socket.connect":
+        # Windows CPython implements PySR's in-process stop socketpair using local TCP.
+        address = args[1]
+        if isinstance(address, tuple) and address and address[0] in ("127.0.0.1", "::1"):
+            caller = sys._getframe(1).f_code
+            pair_functions = (socket.socketpair, getattr(socket, "_fallback_socketpair", None))
+            if any(caller is getattr(function, "__code__", None) for function in pair_functions):
+                return
+    if event in {"socket.connect", "socket.getaddrinfo", "socket.gethostbyname", "socket.sendto"}:
+        raise RuntimeError("PySR worker runs offline")
+
+
+def attach_windows_job():
+    import ctypes as c
+    from ctypes import wintypes as w
+
+    kernel = c.WinDLL("kernel32", use_last_error=True)
+    kernel.OpenJobObjectW.argtypes = [w.DWORD, w.BOOL, w.LPCWSTR]
+    kernel.OpenJobObjectW.restype = w.HANDLE
+    kernel.GetCurrentProcess.restype = w.HANDLE
+    kernel.AssignProcessToJobObject.argtypes = [w.HANDLE, w.HANDLE]
+    kernel.AssignProcessToJobObject.restype = w.BOOL
+    kernel.CloseHandle.argtypes = [w.HANDLE]
+    handle = kernel.OpenJobObjectW(1, False, sys.argv[1])  # JOB_OBJECT_ASSIGN_PROCESS
+    if not handle:
+        raise c.WinError(c.get_last_error())
+    try:
+        if not kernel.AssignProcessToJobObject(handle, kernel.GetCurrentProcess()):
+            raise c.WinError(c.get_last_error())
+    finally:
+        kernel.CloseHandle(handle)
+
+
+def run_search(directory, regressor_type, np):
+    request = json.loads((directory / "request.json").read_text(encoding="utf-8"))
+    rows, predictors = request["rows"], request["predictors"]
+    options = request["options"]
+    regressor = regressor_type(
+        **options,
+        parallelism="serial",
+        deterministic=True,
+        random_state=4411,
+        populations=8,
+        precision=64,
+        verbosity=0,
+        progress=False,
+        run_id="search",
+        output_directory=str(directory / "results"),
+    )
+    data = (directory / "input.bin").read_bytes()
+    if len(data) != rows * (predictors + 1) * 8:
+        raise ValueError("invalid numerical input")
+    table = np.frombuffer(data, dtype="<f8").reshape(rows, predictors + 1)
+    names = [f"x{index}" for index in range(predictors)]
+    regressor.fit(table[:, :-1], table[:, -1], variable_names=names)
+    return [
+        expression
+        for expression in regressor.equations_["equation"]
+        if isinstance(expression, str) and len(expression) <= 1024
+    ][:options["maxsize"]]
+
+
+def main():
+    directory = Path.cwd()
+    failure = "worker_failed"
+    try:
+        if os.name == "nt":
+            attach_windows_job()
+        failure = "unsupported_python"
+        if sys.version_info < (3, 10) or struct.calcsize("P") != 8:
+            raise RuntimeError
+        failure = "pysr_missing"
+        pysr_version = version("pysr")
+        failure = "unsupported_pysr"
+        release = re.match(r"(\d+)\.(\d+)\.(\d+)(?:$|[+.-])", pysr_version)
+        if not release or not (1, 5, 9) <= tuple(map(int, release.groups())) < (3, 0, 0):
+            raise RuntimeError
+
+        failure = "julia_unprepared"
+        configure_julia()
+        failure = "startup_failed"
+        sys.addaudithook(block_python_network)
+        # PythonCall expects the built-in helper normally installed by site.
+        # Keep the embedded interpreter isolated from site directories and hooks.
+        if not hasattr(builtins, "help"):
+            from site import sethelper
+
+            sethelper()
+        # Importing PySR configures JuliaCall before other packages load it.
+        from pysr import PySRRegressor
+        import numpy as np
+
+        publish(directory / "ready.json", {"version": pysr_version, "protocol": 1})
+    except PackageNotFoundError:
+        publish(directory / "startup-error.json", {"error": failure})
+        return
+    except Exception as error:
+        # Exception messages from dependencies can contain paths, formulas or data.
+        kind = type(error).__name__
+        if failure == "startup_failed" and str(error) == "PythonCall.jl did not start properly":
+            kind = "PythonCallStartupError"
+        publish(directory / "startup-error.json", {"error": failure, "type": kind})
+        return
+
+    while message := sys.stdin.buffer.readline(34):
+        if not re.fullmatch(rb"[a-f0-9]{32}\n", message):
+            return
+        request = directory / message[:-1].decode("ascii")
+        reply = request / "reply.json"
+        try:
+            formulas = run_search(request, PySRRegressor, np)
+            publish(reply, {"formulas": formulas})
+        except Exception as error:
+            publish(reply, {"error": "search_failed", "type": type(error).__name__})
+            return
+
+
+if __name__ == "__main__":
+    main()
