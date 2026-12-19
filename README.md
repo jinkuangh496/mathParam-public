@@ -1,0 +1,320 @@
+# mathParam
+
+**数学建模、参数拟合与优化** · Mathematical modelling, parameter estimation and optimization
+
+[简体中文](#zh-cn) · [English](#en) · [繁體中文](#zh-tw) · [日本語](#ja) · [한국어](#ko) · [Deutsch](#de) · [Français](#fr) · [Español](#es) · [Português (Brasil)](#pt-br) · [Русский](#ru)
+
+**[下载完整离线包 · Download offline ZIP][zip]**　Windows x64 · v1.4.0 · 1.08 GiB　|　[Release][release] · [SHA-256](#sha-256) · [MP](#mp)
+
+<a name="zh-cn"></a>
+
+## 简体中文
+
+从五笔车费里，能不能推算出固定费和每公里单价？用 mathParam 写下计费公式和观测值，软件就能估计未知参数，再用拟合结果预测下一笔费用。你也可以用它处理实验数据、求解方程或制定有约束的调度方案。
+
+### 主要功能
+
+- **建模与求解**　用 `.mp` 脚本定义已知量、连续或整数变量、目标和约束。可求方程的根，也可在给定范围内寻找最优解。
+- **参数拟合与验证**　粘贴带表头的数据或读取 Excel 命名区域。为各响应选择拟合行，留出其他观测做验证，逐行比较观测值、预测值和残差。
+- **公式搜索与 Python**　没有现成公式时，用 PySR 或 AI Feynman 搜索候选表达式。已有 Python 模型时，可在独立工作区中调试并用于预测。
+- **分析与导出**　查看拟合曲线，分析参数敏感性，比较算法结果，保存报告、数据表和图形。
+
+### 安装与首次运行
+
+**[下载完整离线包][zip]** · [SHA-256](#sha-256) · [Release][release]
+
+请下载完整 ZIP，GitHub 的两个 `Source code` 压缩包只含部分源码。安装程序未使用 Windows 发布者证书签名，运行前请核对摘要。
+
+1. 保存工作并退出旧版，右键单击 ZIP，选择“全部解压”。保留三个 `.7z` 的原名，和 EXE 放在同一文件夹，不要手动解压它们。
+2. 运行 `mathParam-1.4.0-Setup-x64.exe`，选“所有组件”，确认勾选 PySR 公式搜索、AI Feynman 公式搜索和 MP 独立 Python 环境与工作区。安装程序会自动校验并解压。日后可重新运行补装。
+3. **[试算车费](#mp)** — 把示例粘贴到空白脚本，按 **F4** 检查，按 **F5** 求解。预计固定费约 120，每公里约 9，18 公里约 282。按 **F1** 查看光标处的帮助，**Ctrl+F1** 打开中文手册。
+
+[↑ mathParam](#mathparam)
+
+---
+
+<a name="en"></a>
+
+## English
+
+What does a shuttle charge per kilometre, and how much is the fixed fee? Give mathParam five fares and a model. It estimates both rates and uses them to predict the fare for a new trip. The same workflow works for calibrating experiments and comparing designs.
+
+### What you can do
+
+- **Model and solve.** Write an `.mp` script with known values, continuous or integer variables, an objective and constraints. Find roots or optimize a design within bounds.
+- **Fit and validate.** Paste a table with column headers or read named ranges from Excel. Select fitting rows for each response, hold out observations for validation and compare observations, predictions and residuals side by side.
+- **Explore formulas and Python models.** Search for candidate expressions with PySR or AI Feynman, or debug your own prediction model in the separate Python workspace.
+- **Evaluate and share results.** Plot fitted curves, investigate parameter sensitivity, compare algorithms and export reports, tables and figures.
+
+### Installation and first run
+
+**[Download the offline installer][zip]** · [SHA-256](#sha-256) · [Release][release]
+
+Use the full ZIP. The two GitHub `Source code` archives contain only selected source files. The installer has no Windows publisher signature. Check the hash before running it.
+
+1. Save your work, close mathParam and choose **Extract All** on the ZIP. Keep the three `.7z` files beside the EXE with their original names. Leave them compressed.
+2. Run `mathParam-1.4.0-Setup-x64.exe` and select **All components** for PySR, AI Feynman and the MP Python runtime and workspace. Setup verifies and extracts them automatically. Run it again to add a missing component.
+3. **[Try the fare example](#mp)** — Paste the example into a blank script. Press **F4** to check it and **F5** to solve. Expect a fixed fee near 120 and a rate near 9 per km, giving 282 for 18 km. **F1** opens contextual help. **Ctrl+F1** opens the Chinese manual.
+
+[↑ mathParam](#mathparam)
+
+---
+
+<a name="zh-tw"></a>
+
+## 繁體中文
+
+從五筆接駁車費，估算固定費與每公里單價，再預測下一趟的費用。mathParam 讓你用同一份腳本記錄模型、資料與計算步驟，也能用來校準實驗模型或規劃排程。
+
+### 主要功能
+
+- **建模與求解**　在 `.mp` 腳本中宣告已知量、連續或整數變數、目標與限制條件，求方程式的根或搜尋最佳解。
+- **參數擬合與驗證**　貼上含欄名的表格或讀取 Excel 命名範圍。為每個反應變數選取擬合資料列，將其餘資料留作驗證，對照觀測值、預測值與殘差。
+- **公式搜尋與 Python**　使用 PySR 或 AI Feynman 探索候選公式，或在獨立 Python 工作區偵錯自己的預測模型。
+- **分析與匯出**　繪製擬合曲線、分析參數敏感度、比較演算法，匯出報告、表格與圖形。
+
+### 安裝與首次執行
+
+**[下載完整離線安裝包][zip]** · [SHA-256](#sha-256) · [Release][release]
+
+請下載完整 ZIP。GitHub 的 `Source code` 壓縮檔僅含部分原始碼。安裝程式沒有 Windows 發行者簽章，執行前請核對雜湊值。
+
+1. 儲存工作並關閉舊版，將 ZIP 全部解壓縮。三個 `.7z` 檔請保留原名，與 EXE 放在同一資料夾，不必另外解壓縮。
+2. 執行 `mathParam-1.4.0-Setup-x64.exe`，選擇「全部元件」，安裝 PySR、AI Feynman 和 MP 獨立 Python 環境與工作區。安裝程式會自動驗證及解壓縮，之後可重新執行以補裝。
+3. **[試算車費](#mp)** — 將範例貼到空白腳本，按 **F4** 檢查、**F5** 求解。固定費約 120，每公里約 9，18 公里約 282。按 **F1** 查閱內容說明，**Ctrl+F1** 開啟簡體中文手冊。
+
+[↑ mathParam](#mathparam)
+
+---
+
+<a name="ja"></a>
+
+## 日本語
+
+5 件の乗車記録から基本料金と 1 km あたりの料金を求め、別の距離の運賃を予測します。mathParam では同じ手順で実験モデルのパラメーター推定や設計条件の最適化もできます。
+
+### 主な機能
+
+- **モデリングと求解**　`.mp` スクリプトに既知の値、連続変数や整数変数、目的関数、制約を書き、方程式の解や最適解を探します。
+- **当てはめと検証**　見出し付きの表を貼り付けるか、Excel の名前付き範囲を読み込みます。応答変数ごとに当てはめ用の行を選び、残りの行で観測値、予測値、残差を比較できます。
+- **数式探索と Python**　PySR や AI Feynman で数式の候補を探したり、独立した Python 作業環境で予測モデルをデバッグしたりできます。
+- **分析と出力**　近似曲線を描き、感度やアルゴリズムの違いを調べ、レポート、表、グラフを保存します。
+
+### インストールと最初の計算
+
+**[オフライン版をダウンロード][zip]** · [SHA-256](#sha-256) · [Release][release]
+
+完全版 ZIP を選んでください。GitHub の `Source code` はソースの一部のみです。インストーラーには Windows の発行元署名がないため、実行前にハッシュを確認してください。
+
+1. 作業を保存して旧版を終了し、ZIP を「すべて展開」します。3 個の `.7z` は名前を変えず、展開せずに EXE と同じフォルダーに置いてください。
+2. `mathParam-1.4.0-Setup-x64.exe` を実行し「すべて」を選ぶと、PySR、AI Feynman、MP 専用の Python 実行環境とワークスペースを自動で検証・展開します。後から再実行して追加することもできます。
+3. **[運賃計算の例](#mp)** — 空のスクリプトに例を貼り付け、**F4** で確認し、**F5** で計算します。基本料金は約 120、1 km あたり約 9、18 km で約 282 です。**F1** で項目別ヘルプ、**Ctrl+F1** で中国語マニュアルを開けます。
+
+[↑ mathParam](#mathparam)
+
+---
+
+<a name="ko"></a>
+
+## 한국어
+
+운행 기록 다섯 건으로 기본요금과 km당 요금을 추정하고 다른 거리의 요금을 예측해 보세요. mathParam으로 실험 모델의 매개변수를 추정하거나 제약 조건에 맞는 설계안을 찾을 수도 있습니다.
+
+### 주요 기능
+
+- **모델링과 해 찾기**　`.mp` 스크립트에 알려진 값, 연속 변수와 정수 변수, 목적 함수와 제약 조건을 작성해 방정식의 해나 최적해를 찾습니다.
+- **모델 적합과 검증**　열 이름이 있는 표를 붙여 넣거나 Excel의 이름 정의 범위를 읽습니다. 각 반응 변수에 맞게 적합에 쓸 행을 선택하고 나머지 행으로 검증하며 관측값, 예측값, 잔차를 비교합니다.
+- **수식 탐색과 Python**　PySR 또는 AI Feynman으로 후보 수식을 찾거나 독립된 Python 작업 공간에서 예측 모델을 디버깅합니다.
+- **분석 및 내보내기**　적합 곡선을 그리고 매개변수 민감도와 알고리즘별 결과를 비교한 뒤 보고서, 표, 그래프를 저장합니다.
+
+### 설치 및 첫 실행
+
+**[오프라인 설치 파일 다운로드][zip]** · [SHA-256](#sha-256) · [Release][release]
+
+전체 ZIP 파일을 받으세요. GitHub의 `Source code`에는 일부 소스만 들어 있습니다. 설치 프로그램에는 Windows 게시자 서명이 없으므로 실행 전에 해시를 확인하세요.
+
+1. 작업을 저장하고 기존 프로그램을 종료한 뒤 ZIP의 압축을 모두 풉니다. `.7z` 파일 세 개는 이름을 바꾸거나 압축을 풀지 말고 EXE와 같은 폴더에 두세요.
+2. `mathParam-1.4.0-Setup-x64.exe`를 실행하고 **모든 구성 요소**를 선택하세요. PySR, AI Feynman, MP 전용 Python 환경과 작업 공간이 자동으로 검증되고 설치됩니다. 나중에 다시 실행해 누락된 구성 요소를 추가할 수 있습니다.
+3. **[요금 계산 예제](#mp)** — 빈 스크립트에 예제를 붙여 넣고 **F4**로 검사한 후 **F5**로 실행하세요. 기본요금은 약 120, km당 요금은 약 9, 18 km의 요금은 약 282입니다. **F1**은 상황별 도움말을, **Ctrl+F1**은 중국어 설명서를 엽니다.
+
+[↑ mathParam](#mathparam)
+
+---
+
+<a name="de"></a>
+
+## Deutsch
+
+Wie hoch sind Grundpreis und Kilometerpreis eines Fahrdienstes? Aus fünf Fahrten ermittelt mathParam beide Werte und berechnet den Preis für eine weitere Strecke. Ebenso können Sie Modelle an Messdaten anpassen und Entwürfe optimieren.
+
+### Funktionen
+
+- **Modelle lösen.** Geben Sie in einem `.mp`-Skript bekannte Größen, stetige oder ganzzahlige Variablen, Zielfunktion und Nebenbedingungen an. Bestimmen Sie Nullstellen oder suchen Sie ein Optimum.
+- **Parameter schätzen.** Fügen Sie eine Tabelle mit Spaltennamen ein oder lesen Sie benannte Excel-Bereiche ein. Wählen Sie je Zielgröße die Zeilen für die Anpassung aus. Prüfen Sie das Modell an den übrigen Daten und vergleichen Sie Messwerte, Vorhersagen und Residuen.
+- **Formeln und Python.** Suchen Sie mit PySR oder AI Feynman nach passenden Ausdrücken. Testen Sie eigene Vorhersagemodelle in der separaten Python-Umgebung.
+- **Ergebnisse auswerten.** Zeichnen Sie Anpassungskurven, untersuchen Sie die Parametersensitivität, vergleichen Sie Algorithmen und exportieren Sie Berichte, Tabellen und Grafiken.
+
+### Installation und erster Test
+
+**[Offlinepaket herunterladen][zip]** · [SHA-256](#sha-256) · [Release][release]
+
+Laden Sie das vollständige ZIP herunter. Die GitHub-Archive `Source code` enthalten nur Teile des Quellcodes. Prüfen Sie vor dem Start den Hashwert, da das Installationsprogramm keine Windows-Herausgebersignatur hat.
+
+1. Speichern Sie Ihre Arbeit, schließen Sie mathParam und entpacken Sie das ZIP vollständig. Lassen Sie die drei `.7z`-Dateien ungeöffnet und unter ihrem ursprünglichen Namen im Ordner der EXE.
+2. Starten Sie `mathParam-1.4.0-Setup-x64.exe` und wählen Sie **Alle Komponenten**. Das Setup prüft und entpackt PySR, AI Feynman sowie die Python-Laufzeit und den Arbeitsbereich für MP. Sie können Komponenten später mit derselben EXE nachinstallieren.
+3. **[Fahrpreis berechnen](#mp)** — Kopieren Sie das Beispiel in ein leeres Skript. Prüfen Sie es mit **F4** und starten Sie die Berechnung mit **F5**. Erwartet werden etwa 120 Grundpreis und 9 pro km, also 282 für 18 km. **F1** zeigt die Kontexthilfe, **Ctrl+F1** das chinesische Handbuch.
+
+[↑ mathParam](#mathparam)
+
+---
+
+<a name="fr"></a>
+
+## Français
+
+Quel est le forfait de départ et combien coûte chaque kilomètre ? À partir de cinq trajets, mathParam estime ces deux tarifs et prédit le prix d’une autre course. La même démarche permet de calibrer un modèle expérimental ou d’optimiser une conception.
+
+### Fonctions principales
+
+- **Modélisation.** Décrivez les données connues, les variables continues ou entières, l’objectif et les contraintes dans un script `.mp`. Cherchez les racines d’une équation ou une solution optimale.
+- **Ajustement et validation.** Collez un tableau avec en-têtes ou importez des plages nommées Excel. Pour chaque réponse, choisissez les lignes d’ajustement et réservez les autres à la validation. Comparez mesures, prédictions et résidus.
+- **Formules et Python.** Explorez des formules avec PySR ou AI Feynman. Déboguez vos propres modèles de prédiction dans un espace Python distinct.
+- **Analyse et export.** Tracez les courbes ajustées, étudiez la sensibilité aux paramètres, comparez les algorithmes et exportez rapports, tableaux et graphiques.
+
+### Installation et premier essai
+
+**[Télécharger le ZIP hors ligne][zip]** · [SHA-256](#sha-256) · [Release][release]
+
+Choisissez le ZIP complet. Les archives `Source code` de GitHub ne contiennent qu’une partie du code. Le programme d’installation ne porte pas de signature d’éditeur Windows. Vérifiez l’empreinte du ZIP avant de lancer l’installation.
+
+1. Enregistrez votre travail, fermez mathParam et extrayez tout le contenu du ZIP. Conservez les trois fichiers `.7z` sous leur nom d’origine à côté de l’EXE, sans les décompresser.
+2. Lancez `mathParam-1.4.0-Setup-x64.exe` et sélectionnez **Tous les composants**. Le programme vérifie et extrait PySR, AI Feynman ainsi que l’environnement Python et l’espace de travail MP. Relancez-le pour ajouter un composant manquant.
+3. **[Calculer le prix de la course](#mp)** — Collez l’exemple dans un script vide. Vérifiez-le avec **F4**, puis lancez le calcul avec **F5**. Le forfait est d’environ 120 et le tarif de 9 par km, soit 282 pour 18 km. **F1** ouvre l’aide contextuelle et **Ctrl+F1** le manuel en chinois.
+
+[↑ mathParam](#mathparam)
+
+---
+
+<a name="es"></a>
+
+## Español
+
+¿Cuánto se cobra de tarifa fija y cuánto por kilómetro? A partir de cinco viajes, mathParam estima ambos valores y predice el precio de otro trayecto. También permite calibrar modelos con datos experimentales y optimizar diseños.
+
+### Funciones principales
+
+- **Modelado.** Define los datos conocidos, las variables continuas o enteras, el objetivo y las restricciones en un script `.mp`. Busca raíces de ecuaciones o soluciones óptimas.
+- **Ajuste y validación.** Pega una tabla con encabezados o importa rangos con nombre de Excel. Selecciona las filas de ajuste para cada respuesta y reserva las demás para validar. Compara observaciones, predicciones y residuos.
+- **Fórmulas y Python.** Explora expresiones con PySR o AI Feynman, o depura tus modelos de predicción en un espacio de trabajo de Python independiente.
+- **Análisis y exportación.** Traza curvas de ajuste, estudia la sensibilidad a los parámetros, compara algoritmos y exporta informes, tablas y gráficos.
+
+### Instalación y primera prueba
+
+**[Descargar el instalador sin conexión][zip]** · [SHA-256](#sha-256) · [Release][release]
+
+Descarga el ZIP completo. Los archivos `Source code` de GitHub solo incluyen parte del código. El instalador carece de firma de editor de Windows. Verifica el hash del ZIP antes de instalar.
+
+1. Guarda tu trabajo, cierra mathParam y extrae todo el ZIP. Deja los tres archivos `.7z` junto al EXE sin cambiarles el nombre ni descomprimirlos.
+2. Ejecuta `mathParam-1.4.0-Setup-x64.exe` y elige **Todos los componentes**. El instalador verifica y extrae PySR, AI Feynman y el entorno y espacio de trabajo de Python para MP. Vuelve a ejecutarlo para añadir componentes.
+3. **[Calcular la tarifa](#mp)** — Pega el ejemplo en un script vacío. Usa **F4** para comprobarlo y **F5** para resolverlo. La tarifa fija será de unos 120 y la tarifa por km de 9, lo que da 282 para 18 km. **F1** abre la ayuda contextual y **Ctrl+F1** el manual en chino.
+
+[↑ mathParam](#mathparam)
+
+---
+
+<a name="pt-br"></a>
+
+## Português (Brasil)
+
+Quanto se paga de tarifa fixa e quanto custa cada quilômetro? Com os dados de cinco viagens, o mathParam estima os dois valores e prevê o preço de outro trajeto. Você também pode calibrar modelos experimentais e otimizar projetos.
+
+### Principais recursos
+
+- **Modelagem.** Defina valores conhecidos, variáveis contínuas ou inteiras, objetivo e restrições em um script `.mp`. Encontre raízes de equações ou busque uma solução ótima.
+- **Ajuste e validação.** Cole uma tabela com cabeçalhos ou importe intervalos nomeados do Excel. Selecione as linhas de ajuste para cada resposta e reserve as demais para validação. Compare observações, previsões e resíduos.
+- **Fórmulas e Python.** Explore expressões com PySR ou AI Feynman ou depure modelos de previsão em um espaço de trabalho Python separado.
+- **Análise e exportação.** Trace curvas de ajuste, estude a sensibilidade aos parâmetros, compare algoritmos e exporte relatórios, tabelas e gráficos.
+
+### Instalação e primeiro teste
+
+**[Baixar o instalador offline][zip]** · [SHA-256](#sha-256) · [Release][release]
+
+Baixe o ZIP completo. Os arquivos `Source code` do GitHub contêm apenas parte do código. O instalador não tem assinatura de editor do Windows. Confira o hash do ZIP antes de instalar.
+
+1. Salve o trabalho, feche o mathParam e extraia todo o ZIP. Mantenha os três arquivos `.7z` na pasta do EXE, com os nomes originais e sem descompactá-los.
+2. Execute `mathParam-1.4.0-Setup-x64.exe` e escolha **Todos os componentes**. O instalador verifica e extrai o PySR, o AI Feynman e o ambiente Python com a área de trabalho do MP. Execute-o novamente para adicionar componentes.
+3. **[Calcular a tarifa](#mp)** — Cole o exemplo em um script vazio. Use **F4** para verificar e **F5** para calcular. A tarifa fixa fica em torno de 120 e o valor por km é 9, totalizando 282 para 18 km. **F1** abre a ajuda contextual e **Ctrl+F1** o manual em chinês.
+
+[↑ mathParam](#mathparam)
+
+---
+
+<a name="ru"></a>
+
+## Русский
+
+Какова базовая плата за поездку и сколько стоит километр? По данным пяти поездок mathParam оценивает обе величины и рассчитывает стоимость нового маршрута. Таким же способом можно подобрать параметры экспериментальной модели или оптимизировать проект.
+
+### Основные возможности
+
+- **Моделирование.** Задайте в сценарии `.mp` известные величины, непрерывные или целочисленные переменные, целевую функцию и ограничения. Находите корни уравнений или оптимальное решение.
+- **Подбор параметров и проверка.** Вставьте таблицу с заголовками или импортируйте именованные диапазоны Excel. Для каждого отклика выберите строки для подбора параметров, а остальные оставьте для проверки. Сравните наблюдения, прогнозы и остатки.
+- **Поиск формул и Python.** Подбирайте выражения с помощью PySR или AI Feynman. Отлаживайте собственные модели в отдельной рабочей среде Python.
+- **Анализ и экспорт.** Стройте графики, изучайте чувствительность к параметрам, сравнивайте алгоритмы и сохраняйте отчёты, таблицы и рисунки.
+
+### Установка и первый расчёт
+
+**[Скачать автономный установщик][zip]** · [SHA-256](#sha-256) · [Release][release]
+
+Скачайте полный ZIP. Архивы GitHub `Source code` содержат только часть исходного кода. Установщик не имеет цифровой подписи издателя Windows. Перед установкой сверьте хеш ZIP.
+
+1. Сохраните работу, закройте mathParam и полностью распакуйте ZIP. Оставьте три файла `.7z` рядом с EXE. Не переименовывайте и не распаковывайте их.
+2. Запустите `mathParam-1.4.0-Setup-x64.exe` и выберите «Все компоненты». Установщик проверит и распакует PySR, AI Feynman, среду выполнения Python и рабочую область MP. Для добавления компонентов запустите EXE ещё раз.
+3. **[Рассчитать стоимость поездки](#mp)** — Вставьте пример в пустой сценарий. Нажмите **F4** для проверки и **F5** для расчёта. Базовая плата составит примерно 120, тариф за км — 9, а поездка на 18 км обойдётся в 282. **F1** открывает контекстную справку, **Ctrl+F1** — руководство на китайском языке.
+
+[↑ mathParam](#mathparam)
+
+## MP
+
+**接驳车费 · Shuttle fare**　 `fare = fixed + unit × distance`
+
+`F4` → `F5`
+
+```text
+question "Shuttle fare"
+real fixed in [0, 300] start 10
+real unit in [0, 100] start 5
+fit fare = fixed + unit * distance
+table (distance, fare) [
+  2   138
+  4   156
+  7   183
+  10  210
+  12  228
+]
+error rmse
+readout predicted = fixed + 18 * unit
+```
+
+| `fixed` | `unit` | `predicted` (18 km) | RMSE |
+| ---: | ---: | ---: | ---: |
+| 120 | 9 | 282 | 0 |
+
+[更多示例 · Examples (中文)](https://github.com/jinkuangh496/mathParam-public/tree/v1.4.0/source/mathParam/resources/examples) · [↑ mathParam](#mathparam)
+
+## SHA-256
+
+[`mathParam-1.4.0-Full-x64.zip`][zip] · 1,154,051,949 bytes
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\mathParam-1.4.0-Full-x64.zip | Format-List
+```
+
+```text
+85bcc69dc46c3eb15c6aaf9207736dd9ac127281b00f6d1a99d18f12bfe0b7a0
+```
+
+[简体中文](#zh-cn) · [English](#en) · [繁體中文](#zh-tw) · [日本語](#ja) · [한국어](#ko) · [Deutsch](#de) · [Français](#fr) · [Español](#es) · [Português (Brasil)](#pt-br) · [Русский](#ru)
+
+[zip]: https://github.com/jinkuangh496/mathParam-public/releases/download/v1.4.0/mathParam-1.4.0-Full-x64.zip
+[release]: https://github.com/jinkuangh496/mathParam-public/releases/tag/v1.4.0
