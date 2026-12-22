@@ -4,7 +4,11 @@
 
 [简体中文](#zh-cn) · [English](#en) · [繁體中文](#zh-tw) · [日本語](#ja) · [한국어](#ko) · [Deutsch](#de) · [Français](#fr) · [Español](#es) · [Português (Brasil)](#pt-br) · [Русский](#ru)
 
-**[下载完整离线包 · Download offline ZIP][zip]**　Windows x64 · v1.4.0 · 1.08 GiB　|　[Release][release] · [SHA-256](#sha-256) · [MP](#mp)
+**[下载完整离线包 · Download offline ZIP][zip]**　Windows x64 · v1.7.0 · 616.6 MiB　|　[Release][release] · [SHA-256](#sha-256) · [MP](#mp)
+
+**日常安装或升级只需上面的完整离线包。** [第三方源码包][third-party]供查阅、修改或重建 Julia、Pillow 等依赖，日常使用无需下载。
+
+**For installation or updates, the offline ZIP above is all you need.** The [third-party sources][third-party] are for inspecting, modifying or rebuilding dependencies such as Julia and Pillow.
 
 <a name="zh-cn"></a>
 
@@ -23,10 +27,12 @@
 
 **[下载完整离线包][zip]** · [SHA-256](#sha-256) · [Release][release]
 
-请下载完整 ZIP，GitHub 的两个 `Source code` 压缩包只含部分源码。安装程序未使用 Windows 发布者证书签名，运行前请核对摘要。
+**安装和升级只需下载完整离线包。** 包内已有安装程序和三个可选组件。只有想查阅、修改或重建 Julia、Pillow 等依赖时，才需要单独下载[第三方源码包][third-party]。其中包括 PySR 使用的 Julia 及相关构建资料、Pillow 源码、uv 的部分源码和 SciPy 的许可声明。用实体介质分发时请同时提供两个 ZIP。
+
+GitHub 自动生成的 `Source code` 对应 1.4.0 已公开的部分应用源码。安装程序未使用 Windows 发布者证书签名，运行前请核对摘要。
 
 1. 保存工作并退出旧版，右键单击 ZIP，选择“全部解压”。保留三个 `.7z` 的原名，和 EXE 放在同一文件夹，不要手动解压它们。
-2. 运行 `mathParam-1.4.0-Setup-x64.exe`，选“所有组件”，确认勾选 PySR 公式搜索、AI Feynman 公式搜索和 MP 独立 Python 环境与工作区。安装程序会自动校验并解压。日后可重新运行补装。
+2. 运行 `mathParam-1.7.0-Setup-x64.exe`，选“所有组件”，确认勾选 PySR 公式搜索、AI Feynman 公式搜索和 MP 独立 Python 环境与工作区。安装程序会自动校验并解压。日后可重新运行补装。
 3. **[试算车费](#mp)** — 把示例粘贴到空白脚本，按 **F4** 检查，按 **F5** 求解。预计固定费约 120，每公里约 9，18 公里约 282。按 **F1** 查看光标处的帮助，**Ctrl+F1** 打开中文手册。
 
 [↑ mathParam](#mathparam)
@@ -50,10 +56,12 @@ What does a shuttle charge per kilometre, and how much is the fixed fee? Give ma
 
 **[Download the offline installer][zip]** · [SHA-256](#sha-256) · [Release][release]
 
-Use the full ZIP. The two GitHub `Source code` archives contain only selected source files. The installer has no Windows publisher signature. Check the hash before running it.
+**For installation or an upgrade, download only the full offline ZIP.** It includes the installer and all three optional components. The separate [third-party sources][third-party] provide source files and build materials for dependencies such as Julia and Pillow. Download them if you want to inspect, modify or rebuild those dependencies. Include both ZIPs when distributing on physical media.
+
+GitHub’s `Source code` archives contain the application files made public for 1.4.0. The installer has no Windows publisher signature. Check the hash before running it.
 
 1. Save your work, close mathParam and choose **Extract All** on the ZIP. Keep the three `.7z` files beside the EXE with their original names. Leave them compressed.
-2. Run `mathParam-1.4.0-Setup-x64.exe` and select **All components** for PySR, AI Feynman and the MP Python runtime and workspace. Setup verifies and extracts them automatically. Run it again to add a missing component.
+2. Run `mathParam-1.7.0-Setup-x64.exe` and select **All components** for PySR, AI Feynman and the MP Python runtime and workspace. Setup verifies and extracts them automatically. Run it again to add a missing component.
 3. **[Try the fare example](#mp)** — Paste the example into a blank script. Press **F4** to check it and **F5** to solve. Expect a fixed fee near 120 and a rate near 9 per km, giving 282 for 18 km. **F1** opens contextual help. **Ctrl+F1** opens the Chinese manual.
 
 [↑ mathParam](#mathparam)
@@ -77,10 +85,12 @@ Use the full ZIP. The two GitHub `Source code` archives contain only selected so
 
 **[下載完整離線安裝包][zip]** · [SHA-256](#sha-256) · [Release][release]
 
-請下載完整 ZIP。GitHub 的 `Source code` 壓縮檔僅含部分原始碼。安裝程式沒有 Windows 發行者簽章，執行前請核對雜湊值。
+**安裝與升級只需下載完整離線安裝包。** 其中已包含安裝程式和三個選用元件。若要查閱、修改或重新建置 Julia、Pillow 等相依套件，可另行下載[第三方原始碼及建置資料][third-party]。使用實體媒體散佈時，請一併提供兩個 ZIP 檔。
+
+GitHub 自動產生的 `Source code` 壓縮檔僅含 1.4.0 已公開的部分應用程式原始碼。安裝程式沒有 Windows 發行者簽章，執行前請核對雜湊值。
 
 1. 儲存工作並關閉舊版，將 ZIP 全部解壓縮。三個 `.7z` 檔請保留原名，與 EXE 放在同一資料夾，不必另外解壓縮。
-2. 執行 `mathParam-1.4.0-Setup-x64.exe`，選擇「全部元件」，安裝 PySR、AI Feynman 和 MP 獨立 Python 環境與工作區。安裝程式會自動驗證及解壓縮，之後可重新執行以補裝。
+2. 執行 `mathParam-1.7.0-Setup-x64.exe`，選擇「全部元件」，安裝 PySR、AI Feynman 和 MP 獨立 Python 環境與工作區。安裝程式會自動驗證及解壓縮，之後可重新執行以補裝。
 3. **[試算車費](#mp)** — 將範例貼到空白腳本，按 **F4** 檢查、**F5** 求解。固定費約 120，每公里約 9，18 公里約 282。按 **F1** 查閱內容說明，**Ctrl+F1** 開啟簡體中文手冊。
 
 [↑ mathParam](#mathparam)
@@ -104,10 +114,12 @@ Use the full ZIP. The two GitHub `Source code` archives contain only selected so
 
 **[オフライン版をダウンロード][zip]** · [SHA-256](#sha-256) · [Release][release]
 
-完全版 ZIP を選んでください。GitHub の `Source code` はソースの一部のみです。インストーラーには Windows の発行元署名がないため、実行前にハッシュを確認してください。
+**インストールや更新にはオフライン版の ZIP だけで十分です。** インストーラーと 3 つのオプションが含まれています。Julia や Pillow などの依存ライブラリを調べたり、変更したり、再ビルドしたりする場合は、[サードパーティのソースとビルド資料][third-party]を別途ダウンロードしてください。物理メディアで配布する場合は両方の ZIP を収録してください。
+
+GitHub の `Source code` には 1.4.0 で公開されたアプリのソースだけが含まれます。インストーラーには Windows の発行元署名がないため、実行前にハッシュを確認してください。
 
 1. 作業を保存して旧版を終了し、ZIP を「すべて展開」します。3 個の `.7z` は名前を変えず、展開せずに EXE と同じフォルダーに置いてください。
-2. `mathParam-1.4.0-Setup-x64.exe` を実行し「すべて」を選ぶと、PySR、AI Feynman、MP 専用の Python 実行環境とワークスペースを自動で検証・展開します。後から再実行して追加することもできます。
+2. `mathParam-1.7.0-Setup-x64.exe` を実行し「すべて」を選ぶと、PySR、AI Feynman、MP 専用の Python 実行環境とワークスペースを自動で検証・展開します。後から再実行して追加することもできます。
 3. **[運賃計算の例](#mp)** — 空のスクリプトに例を貼り付け、**F4** で確認し、**F5** で計算します。基本料金は約 120、1 km あたり約 9、18 km で約 282 です。**F1** で項目別ヘルプ、**Ctrl+F1** で中国語マニュアルを開けます。
 
 [↑ mathParam](#mathparam)
@@ -131,10 +143,12 @@ Use the full ZIP. The two GitHub `Source code` archives contain only selected so
 
 **[오프라인 설치 파일 다운로드][zip]** · [SHA-256](#sha-256) · [Release][release]
 
-전체 ZIP 파일을 받으세요. GitHub의 `Source code`에는 일부 소스만 들어 있습니다. 설치 프로그램에는 Windows 게시자 서명이 없으므로 실행 전에 해시를 확인하세요.
+**설치와 업데이트에는 전체 오프라인 ZIP만 있으면 됩니다.** 설치 프로그램과 선택 구성 요소 세 가지가 모두 들어 있습니다. Julia, Pillow 등 의존성의 소스를 살펴보거나 수정하거나 다시 빌드하려면 [타사 소스 코드 및 빌드 자료][third-party]를 따로 받으세요. 물리적 매체로 배포할 때는 두 ZIP 파일을 모두 제공하세요.
+
+GitHub의 `Source code`에는 1.4.0에서 공개한 일부 앱 소스만 들어 있습니다. 설치 프로그램에는 Windows 게시자 서명이 없으므로 실행 전에 해시를 확인하세요.
 
 1. 작업을 저장하고 기존 프로그램을 종료한 뒤 ZIP의 압축을 모두 풉니다. `.7z` 파일 세 개는 이름을 바꾸거나 압축을 풀지 말고 EXE와 같은 폴더에 두세요.
-2. `mathParam-1.4.0-Setup-x64.exe`를 실행하고 **모든 구성 요소**를 선택하세요. PySR, AI Feynman, MP 전용 Python 환경과 작업 공간이 자동으로 검증되고 설치됩니다. 나중에 다시 실행해 누락된 구성 요소를 추가할 수 있습니다.
+2. `mathParam-1.7.0-Setup-x64.exe`를 실행하고 **모든 구성 요소**를 선택하세요. PySR, AI Feynman, MP 전용 Python 환경과 작업 공간이 자동으로 검증되고 설치됩니다. 나중에 다시 실행해 누락된 구성 요소를 추가할 수 있습니다.
 3. **[요금 계산 예제](#mp)** — 빈 스크립트에 예제를 붙여 넣고 **F4**로 검사한 후 **F5**로 실행하세요. 기본요금은 약 120, km당 요금은 약 9, 18 km의 요금은 약 282입니다. **F1**은 상황별 도움말을, **Ctrl+F1**은 중국어 설명서를 엽니다.
 
 [↑ mathParam](#mathparam)
@@ -158,10 +172,12 @@ Wie hoch sind Grundpreis und Kilometerpreis eines Fahrdienstes? Aus fünf Fahrte
 
 **[Offlinepaket herunterladen][zip]** · [SHA-256](#sha-256) · [Release][release]
 
-Laden Sie das vollständige ZIP herunter. Die GitHub-Archive `Source code` enthalten nur Teile des Quellcodes. Prüfen Sie vor dem Start den Hashwert, da das Installationsprogramm keine Windows-Herausgebersignatur hat.
+**Für Installation und Updates genügt das vollständige Offline-ZIP.** Es enthält das Installationsprogramm und alle drei optionalen Komponenten. Die [Quelltexte und Build-Unterlagen von Drittanbietern][third-party] brauchen Sie nur, wenn Sie Abhängigkeiten wie Julia oder Pillow untersuchen, ändern oder neu kompilieren möchten. Geben Sie auf physischen Datenträgern beide ZIP-Dateien weiter.
+
+Die GitHub-Archive `Source code` enthalten den für 1.4.0 veröffentlichten Teil des Anwendungscodes. Prüfen Sie vor dem Start den Hashwert, da das Installationsprogramm keine Windows-Herausgebersignatur hat.
 
 1. Speichern Sie Ihre Arbeit, schließen Sie mathParam und entpacken Sie das ZIP vollständig. Lassen Sie die drei `.7z`-Dateien ungeöffnet und unter ihrem ursprünglichen Namen im Ordner der EXE.
-2. Starten Sie `mathParam-1.4.0-Setup-x64.exe` und wählen Sie **Alle Komponenten**. Das Setup prüft und entpackt PySR, AI Feynman sowie die Python-Laufzeit und den Arbeitsbereich für MP. Sie können Komponenten später mit derselben EXE nachinstallieren.
+2. Starten Sie `mathParam-1.7.0-Setup-x64.exe` und wählen Sie **Alle Komponenten**. Das Setup prüft und entpackt PySR, AI Feynman sowie die Python-Laufzeit und den Arbeitsbereich für MP. Sie können Komponenten später mit derselben EXE nachinstallieren.
 3. **[Fahrpreis berechnen](#mp)** — Kopieren Sie das Beispiel in ein leeres Skript. Prüfen Sie es mit **F4** und starten Sie die Berechnung mit **F5**. Erwartet werden etwa 120 Grundpreis und 9 pro km, also 282 für 18 km. **F1** zeigt die Kontexthilfe, **Ctrl+F1** das chinesische Handbuch.
 
 [↑ mathParam](#mathparam)
@@ -185,10 +201,12 @@ Quel est le forfait de départ et combien coûte chaque kilomètre ? À partir d
 
 **[Télécharger le ZIP hors ligne][zip]** · [SHA-256](#sha-256) · [Release][release]
 
-Choisissez le ZIP complet. Les archives `Source code` de GitHub ne contiennent qu’une partie du code. Le programme d’installation ne porte pas de signature d’éditeur Windows. Vérifiez l’empreinte du ZIP avant de lancer l’installation.
+**Pour installer ou mettre à jour mathParam, seul le ZIP hors ligne complet est nécessaire.** Il contient le programme d’installation et les trois composants facultatifs. Les [sources et fichiers de compilation des bibliothèques tierces][third-party] servent à étudier, modifier ou recompiler des dépendances comme Julia et Pillow. Pour une distribution sur support physique, fournissez les deux ZIP.
+
+Les archives `Source code` de GitHub contiennent la partie du code de l’application publiée pour la version 1.4.0. Le programme d’installation ne porte pas de signature d’éditeur Windows. Vérifiez l’empreinte du ZIP avant de lancer l’installation.
 
 1. Enregistrez votre travail, fermez mathParam et extrayez tout le contenu du ZIP. Conservez les trois fichiers `.7z` sous leur nom d’origine à côté de l’EXE, sans les décompresser.
-2. Lancez `mathParam-1.4.0-Setup-x64.exe` et sélectionnez **Tous les composants**. Le programme vérifie et extrait PySR, AI Feynman ainsi que l’environnement Python et l’espace de travail MP. Relancez-le pour ajouter un composant manquant.
+2. Lancez `mathParam-1.7.0-Setup-x64.exe` et sélectionnez **Tous les composants**. Le programme vérifie et extrait PySR, AI Feynman ainsi que l’environnement Python et l’espace de travail MP. Relancez-le pour ajouter un composant manquant.
 3. **[Calculer le prix de la course](#mp)** — Collez l’exemple dans un script vide. Vérifiez-le avec **F4**, puis lancez le calcul avec **F5**. Le forfait est d’environ 120 et le tarif de 9 par km, soit 282 pour 18 km. **F1** ouvre l’aide contextuelle et **Ctrl+F1** le manuel en chinois.
 
 [↑ mathParam](#mathparam)
@@ -212,10 +230,12 @@ Choisissez le ZIP complet. Les archives `Source code` de GitHub ne contiennent q
 
 **[Descargar el instalador sin conexión][zip]** · [SHA-256](#sha-256) · [Release][release]
 
-Descarga el ZIP completo. Los archivos `Source code` de GitHub solo incluyen parte del código. El instalador carece de firma de editor de Windows. Verifica el hash del ZIP antes de instalar.
+**Para instalar o actualizar mathParam solo necesitas el ZIP completo sin conexión.** Incluye el instalador y los tres componentes opcionales. Descarga el [código fuente y los archivos de compilación de terceros][third-party] si quieres estudiar, modificar o recompilar dependencias como Julia y Pillow. Si distribuyes el programa en un soporte físico, incluye ambos ZIP.
+
+Los archivos `Source code` de GitHub contienen la parte del código de la aplicación publicada para la versión 1.4.0. El instalador carece de firma de editor de Windows. Verifica el hash del ZIP antes de instalar.
 
 1. Guarda tu trabajo, cierra mathParam y extrae todo el ZIP. Deja los tres archivos `.7z` junto al EXE sin cambiarles el nombre ni descomprimirlos.
-2. Ejecuta `mathParam-1.4.0-Setup-x64.exe` y elige **Todos los componentes**. El instalador verifica y extrae PySR, AI Feynman y el entorno y espacio de trabajo de Python para MP. Vuelve a ejecutarlo para añadir componentes.
+2. Ejecuta `mathParam-1.7.0-Setup-x64.exe` y elige **Todos los componentes**. El instalador verifica y extrae PySR, AI Feynman y el entorno y espacio de trabajo de Python para MP. Vuelve a ejecutarlo para añadir componentes.
 3. **[Calcular la tarifa](#mp)** — Pega el ejemplo en un script vacío. Usa **F4** para comprobarlo y **F5** para resolverlo. La tarifa fija será de unos 120 y la tarifa por km de 9, lo que da 282 para 18 km. **F1** abre la ayuda contextual y **Ctrl+F1** el manual en chino.
 
 [↑ mathParam](#mathparam)
@@ -239,10 +259,12 @@ Quanto se paga de tarifa fixa e quanto custa cada quilômetro? Com os dados de c
 
 **[Baixar o instalador offline][zip]** · [SHA-256](#sha-256) · [Release][release]
 
-Baixe o ZIP completo. Os arquivos `Source code` do GitHub contêm apenas parte do código. O instalador não tem assinatura de editor do Windows. Confira o hash do ZIP antes de instalar.
+**Para instalar ou atualizar o mathParam, basta baixar o ZIP offline completo.** Ele inclui o instalador e os três componentes opcionais. Baixe o [código-fonte e os arquivos de compilação de terceiros][third-party] se quiser examinar, modificar ou recompilar dependências como Julia e Pillow. Ao distribuir em mídia física, inclua os dois arquivos ZIP.
+
+Os arquivos `Source code` do GitHub contêm a parte do código do aplicativo publicada para a versão 1.4.0. O instalador não tem assinatura de editor do Windows. Confira o hash do ZIP antes de instalar.
 
 1. Salve o trabalho, feche o mathParam e extraia todo o ZIP. Mantenha os três arquivos `.7z` na pasta do EXE, com os nomes originais e sem descompactá-los.
-2. Execute `mathParam-1.4.0-Setup-x64.exe` e escolha **Todos os componentes**. O instalador verifica e extrai o PySR, o AI Feynman e o ambiente Python com a área de trabalho do MP. Execute-o novamente para adicionar componentes.
+2. Execute `mathParam-1.7.0-Setup-x64.exe` e escolha **Todos os componentes**. O instalador verifica e extrai o PySR, o AI Feynman e o ambiente Python com a área de trabalho do MP. Execute-o novamente para adicionar componentes.
 3. **[Calcular a tarifa](#mp)** — Cole o exemplo em um script vazio. Use **F4** para verificar e **F5** para calcular. A tarifa fixa fica em torno de 120 e o valor por km é 9, totalizando 282 para 18 km. **F1** abre a ajuda contextual e **Ctrl+F1** o manual em chinês.
 
 [↑ mathParam](#mathparam)
@@ -266,10 +288,12 @@ Baixe o ZIP completo. Os arquivos `Source code` do GitHub contêm apenas parte d
 
 **[Скачать автономный установщик][zip]** · [SHA-256](#sha-256) · [Release][release]
 
-Скачайте полный ZIP. Архивы GitHub `Source code` содержат только часть исходного кода. Установщик не имеет цифровой подписи издателя Windows. Перед установкой сверьте хеш ZIP.
+**Для установки и обновления достаточно полного автономного ZIP-архива.** В него входят установщик и три дополнительных компонента. [Исходники и материалы для сборки сторонних библиотек][third-party] понадобятся, если вы хотите изучить, изменить или пересобрать зависимости, например Julia и Pillow. При распространении на физическом носителе приложите оба ZIP-архива.
+
+Архивы `Source code` на GitHub содержат часть кода приложения, опубликованную для версии 1.4.0. Установщик не имеет цифровой подписи издателя Windows. Перед установкой сверьте хеш ZIP.
 
 1. Сохраните работу, закройте mathParam и полностью распакуйте ZIP. Оставьте три файла `.7z` рядом с EXE. Не переименовывайте и не распаковывайте их.
-2. Запустите `mathParam-1.4.0-Setup-x64.exe` и выберите «Все компоненты». Установщик проверит и распакует PySR, AI Feynman, среду выполнения Python и рабочую область MP. Для добавления компонентов запустите EXE ещё раз.
+2. Запустите `mathParam-1.7.0-Setup-x64.exe` и выберите «Все компоненты». Установщик проверит и распакует PySR, AI Feynman, среду выполнения Python и рабочую область MP. Для добавления компонентов запустите EXE ещё раз.
 3. **[Рассчитать стоимость поездки](#mp)** — Вставьте пример в пустой сценарий. Нажмите **F4** для проверки и **F5** для расчёта. Базовая плата составит примерно 120, тариф за км — 9, а поездка на 18 км обойдётся в 282. **F1** открывает контекстную справку, **Ctrl+F1** — руководство на китайском языке.
 
 [↑ mathParam](#mathparam)
@@ -304,17 +328,28 @@ readout predicted = fixed + 18 * unit
 
 ## SHA-256
 
-[`mathParam-1.4.0-Full-x64.zip`][zip] · 1,154,051,949 bytes
+[`mathParam-1.7.0-Full-x64.zip`][zip] · 646,518,611 bytes
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\mathParam-1.4.0-Full-x64.zip | Format-List
+Get-FileHash -Algorithm SHA256 -LiteralPath .\mathParam-1.7.0-Full-x64.zip | Format-List
 ```
 
 ```text
-85bcc69dc46c3eb15c6aaf9207736dd9ac127281b00f6d1a99d18f12bfe0b7a0
+e511b9f887e9aa897cc504696461534554214094beae183de08fa6eeccefacc6
+```
+
+[`mathParam-1.7.0-ThirdParty-Sources.zip`][third-party] · 562,607,295 bytes
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\mathParam-1.7.0-ThirdParty-Sources.zip | Format-List
+```
+
+```text
+c6fd20dafe183ccb4540c01e7e40ff4df1f1109a086afb66b95987da78ca7758
 ```
 
 [简体中文](#zh-cn) · [English](#en) · [繁體中文](#zh-tw) · [日本語](#ja) · [한국어](#ko) · [Deutsch](#de) · [Français](#fr) · [Español](#es) · [Português (Brasil)](#pt-br) · [Русский](#ru)
 
-[zip]: https://github.com/jinkuangh496/mathParam-public/releases/download/v1.4.0/mathParam-1.4.0-Full-x64.zip
-[release]: https://github.com/jinkuangh496/mathParam-public/releases/tag/v1.4.0
+[zip]: https://github.com/jinkuangh496/mathParam-public/releases/download/v1.7.0/mathParam-1.7.0-Full-x64.zip
+[third-party]: https://github.com/jinkuangh496/mathParam-public/releases/download/v1.7.0/mathParam-1.7.0-ThirdParty-Sources.zip
+[release]: https://github.com/jinkuangh496/mathParam-public/releases/tag/v1.7.0
