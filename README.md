@@ -4,24 +4,136 @@
 
 [简体中文](#zh-cn) · [English](#en) · [繁體中文](#zh-tw) · [日本語](#ja) · [한국어](#ko) · [Deutsch](#de) · [Français](#fr) · [Español](#es) · [Português (Brasil)](#pt-br) · [Русский](#ru)
 
-**mathParam 1.8.0 · Windows x64**　[Release][release] · [SHA-256](#sha-256) · [MP](#mp)
+**mathParam 1.9.0 · Windows x64**　[发布说明 · Release][release] · [五个示例 · Examples](#mp) · [SHA-256](#sha-256)
 
 | 下载方式 · Windows x64 | 大小 | 怎么选 |
 | --- | ---: | --- |
-| [按需安装 · 主程序 EXE](https://github.com/jinkuangh496/mathParam-public/releases/download/v1.8.0/mathParam-1.8.0-Setup-x64.exe) | 108.3 MiB | 只需下载 EXE。安装时自动列出三个可选组件，联网获取勾选项。 |
-| [完整离线安装 · ZIP](https://github.com/jinkuangh496/mathParam-public/releases/download/v1.8.0/mathParam-1.8.0-Full-x64.zip) | 616.7 MiB | 一次下载主程序和三个组件。全部解压后运行 EXE，选“所有组件”。 |
+| [按需安装 · 主程序 EXE][setup] | 115.6 MiB | 初次使用推荐。下方五个示例只需主程序，选装组件以后可补装。 |
+| [完整离线安装 · ZIP][zip] | 624.0 MiB | 一次下载主程序和三个组件。全部解压后运行 EXE，选“所有组件”。 |
 
-[On-demand setup · EXE](https://github.com/jinkuangh496/mathParam-public/releases/download/v1.8.0/mathParam-1.8.0-Setup-x64.exe) lists three optional components and downloads only the ones you select. [Full offline ZIP][zip] includes all three. Extract the ZIP and run Setup once.
+[On-demand setup · EXE][setup] lists three optional components and downloads only the ones you select. [Full offline ZIP][zip] includes all three. Extract the ZIP and run Setup once.
 
 **日常安装或升级，任选上面一种方式即可。** [第三方源码包][third-party]供查阅、修改或重建 Julia、Pillow 等依赖，日常使用无需下载。
 
 **Choose either download for installation or updates.** The [third-party sources][third-party] are for inspecting, modifying or rebuilding dependencies such as Julia and Pillow.
 
-**单独补装组件 · Optional downloads**　[PySR 公式搜索](https://github.com/jinkuangh496/mathParam-public/releases/download/v1.8.0/pysr-d2dec30e40611830674fe2e09c93b2e673049ad03b93143765737bfd279596de.7z) · [AI Feynman 公式搜索](https://github.com/jinkuangh496/mathParam-public/releases/download/v1.8.0/aifeynman-1aeaf0a361b65b596c3d08802313abc88720b1916b2323d5f0b8e9ebe0b386e8.7z) · [MP 独立 Python 环境与工作区](https://github.com/jinkuangh496/mathParam-public/releases/download/v1.8.0/python-8538ec11ac9dea24c96fc52360e08c6e67034818d82511afeada418a62ba910b.7z)
+**单独补装组件 · Optional downloads**　[PySR 公式搜索](https://github.com/jinkuangh496/mathParam-public/releases/download/v1.9.0/pysr-d2dec30e40611830674fe2e09c93b2e673049ad03b93143765737bfd279596de.7z) · [AI Feynman 公式搜索](https://github.com/jinkuangh496/mathParam-public/releases/download/v1.9.0/aifeynman-1aeaf0a361b65b596c3d08802313abc88720b1916b2323d5f0b8e9ebe0b386e8.7z) · [MP 独立 Python 环境与工作区](https://github.com/jinkuangh496/mathParam-public/releases/download/v1.9.0/python-8538ec11ac9dea24c96fc52360e08c6e67034818d82511afeada418a62ba910b.7z)
 
 完整离线包已包含这三个组件。补装时保留 .7z 原名，与本版 EXE 放在同一目录，重新运行安装程序并选择所需组件，无需解压 .7z。
 
 The offline ZIP includes all three components. To add one later, keep its .7z file intact beside the matching EXE, rerun Setup and select the component.
+
+### 1.9.0 新功能 · What’s new
+
+- **建模助手**　用日常语言描述实验，核对 Excel 数据，比较拟合模型并导出报告。
+- **论文绘图**　按试验条件分图、分线，设置印刷尺寸和共享坐标轴，添加双向误差棒与局部放大图，导出保留可编辑文字的 SVG、PDF。
+- **求解控制**　在主窗口或悬浮球暂停、继续，也可以从当前最佳可行解重新开始。启动时会显示居中的 mathParam 曲面图。
+
+Use the modelling assistant to compare fits, prepare publication figures with editable text, and pause or resume a solve from the workbench or floating control.
+
+<a name="mp"></a>
+
+## 五个 MP 入门示例 · Five MP examples
+
+只需安装主程序。每次复制一个代码块到空白脚本，按 **F4** 检查，再按 **F5** 求解。可以先对照结果，再修改一个数字，看看答案怎样变化。
+
+The main application is enough. Paste one example at a time into a blank script. Press **F4** to check it and **F5** to solve it.
+
+### 1. 从五笔车费推算单价 · Fit a fare model
+
+每趟车收一笔固定费，再按公里计费。下表左列是里程，右列是车费。乘车 18 公里需要多少钱？
+
+Estimate the fixed fee and the rate per kilometre, then predict the fare for an 18 km trip.
+
+```text
+question "Shuttle fare"
+real fixed in [0, 300] start 10
+real unit in [0, 100] start 5
+fit fare = fixed + unit * distance
+table (distance, fare) [
+  2   138
+  4   156
+  7   183
+  10  210
+  12  228
+]
+error rmse
+readout predicted = fixed + 18 * unit
+```
+
+| 固定费 · Fixed fee | 每公里单价 · Rate per km | 18 公里车费 · Fare for 18 km |
+| ---: | ---: | ---: |
+| 120 | 9 | **282** |
+
+`fit` 用表中数据估计参数，`readout` 用拟合结果计算新车费。试着把最后一行的 `18` 改成 `25`，预测值会变成 **345**。
+
+### 2. 已知面积求长宽 · Solve an equation
+
+一块长方形地的面积为 48 平方米，长比宽多 2 米。用 `w` 表示宽，`solve` 求满足面积条件的解。
+
+Find the dimensions of a 48 m² rectangle whose length exceeds its width by 2 m.
+
+```text
+real w in [0, 10]
+solve w * (w + 2) = 48
+readout length = w + 2
+```
+
+**结果 · Result**　宽 `w = 6` m，长 `length = 8` m。将两者相乘，正好得到 48 m²。
+
+### 3. 安排两种产品的产量 · Maximize profit
+
+每件产品 A 和 B 的利润分别为 3 元和 2 元。每件都需要 1 小时，分别消耗 2 份和 1 份材料。现有 8 小时和 12 份材料，怎样安排生产？
+
+Choose whole quantities of A and B to maximize profit with 8 hours and 12 units of material.
+
+```text
+whole x, y in [0, 10]
+maximize 3*x + 2*y
+[time] x + y <= 8
+[stock] 2*x + y <= 12
+```
+
+**结果 · Result**　A、B 各生产 **4 件**，最大利润为 **20 元**。`whole` 要求产量是整数，`[time]` 和 `[stock]` 分别标记工时和材料约束。
+
+### 4. 用四次测温标定冷却模型 · Calibrate a cooling model
+
+室温为 20 °C，一杯水从 80 °C 开始冷却。根据前 15 分钟的测量数据，估计冷却系数 `k`，预测第 20 分钟的水温。表中时间单位为分钟，温度单位为 °C。
+
+Fit the cooling rate from four measurements and predict the water temperature after 20 minutes.
+
+```text
+real k in [0, 1] start 0.1
+fit temp = 20 + 60 * exp(-k * t)
+table (t, temp) [
+  0   80
+  5   50
+  10  35
+  15  27.5
+]
+error rmse
+readout after20 = 20 + 60 * exp(-k * 20)
+```
+
+**结果 · Result**　`k ≈ 0.13863` min⁻¹，`after20 = 23.75` °C。用这组示例数据，每过 5 分钟，水温与室温之差就减半。
+
+### 5. 一次求出三个正方形的边长 · Solve three equations at once
+
+三个正方形的面积分别为 9、16 和 25 平方米。用 `for i in 1..3` 为每个面积生成一条方程。
+
+Generate one equation per square to find all three side lengths from their areas.
+
+```text
+given area = [9, 16, 25]
+real side[1..3] in [0, 10] start 1
+solve side[i]^2 = area[i] for i in 1..3
+```
+
+**结果 · Result**　`side = [3, 4, 5]` m。把最后一个面积从 `25` 改为 `36`，第三个正方形的边长就变为 6 m。
+
+[更多 MP 示例 · More examples](https://github.com/jinkuangh496/mathParam-public/tree/v1.9.0/source/mathParam/resources/examples) · [↑ mathParam](#mathparam)
+
+---
 
 <a name="zh-cn"></a>
 
@@ -47,7 +159,7 @@ The offline ZIP includes all three components. To add one later, keep its .7z fi
 GitHub 自动生成的 `Source code` 对应 1.4.0 已公开的部分应用源码。安装程序未使用 Windows 发布者证书签名，运行前请核对摘要。
 
 1. 保存工作并退出旧版，右键单击 ZIP，选择“全部解压”。保留三个 `.7z` 的原名，和 EXE 放在同一文件夹，不要手动解压它们。
-2. 运行 `mathParam-1.8.0-Setup-x64.exe`，选“所有组件”，确认勾选 PySR 公式搜索、AI Feynman 公式搜索和 MP 独立 Python 环境与工作区。安装程序会自动校验并解压。日后可重新运行补装。
+2. 运行 `mathParam-1.9.0-Setup-x64.exe`，选“所有组件”，确认勾选 PySR 公式搜索、AI Feynman 公式搜索和 MP 独立 Python 环境与工作区。安装程序会自动校验并解压。日后可重新运行补装。
 3. **[试算车费](#mp)** — 把示例粘贴到空白脚本，按 **F4** 检查，按 **F5** 求解。预计固定费约 120，每公里约 9，18 公里约 282。按 **F1** 查看光标处的帮助，**Ctrl+F1** 打开中文手册。
 
 [↑ mathParam](#mathparam)
@@ -78,7 +190,7 @@ Run the EXE to see the three optional components. Setup downloads only missing c
 GitHub’s `Source code` archives contain the application files made public for 1.4.0. The installer has no Windows publisher signature. Check the hash before running it.
 
 1. Save your work, close mathParam and choose **Extract All** on the ZIP. Keep the three `.7z` files beside the EXE with their original names. Leave them compressed.
-2. Run `mathParam-1.8.0-Setup-x64.exe` and select **All components** for PySR, AI Feynman and the MP Python runtime and workspace. Setup verifies and extracts them automatically. Run it again to add a missing component.
+2. Run `mathParam-1.9.0-Setup-x64.exe` and select **All components** for PySR, AI Feynman and the MP Python runtime and workspace. Setup verifies and extracts them automatically. Run it again to add a missing component.
 3. **[Try the fare example](#mp)** — Paste the example into a blank script. Press **F4** to check it and **F5** to solve. Expect a fixed fee near 120 and a rate near 9 per km, giving 282 for 18 km. **F1** opens contextual help. **Ctrl+F1** opens the Chinese manual.
 
 [↑ mathParam](#mathparam)
@@ -109,7 +221,7 @@ GitHub’s `Source code` archives contain the application files made public for 
 GitHub 自動產生的 `Source code` 壓縮檔僅含 1.4.0 已公開的部分應用程式原始碼。安裝程式沒有 Windows 發行者簽章，執行前請核對雜湊值。
 
 1. 儲存工作並關閉舊版，將 ZIP 全部解壓縮。三個 `.7z` 檔請保留原名，與 EXE 放在同一資料夾，不必另外解壓縮。
-2. 執行 `mathParam-1.8.0-Setup-x64.exe`，選擇「全部元件」，安裝 PySR、AI Feynman 和 MP 獨立 Python 環境與工作區。安裝程式會自動驗證及解壓縮，之後可重新執行以補裝。
+2. 執行 `mathParam-1.9.0-Setup-x64.exe`，選擇「全部元件」，安裝 PySR、AI Feynman 和 MP 獨立 Python 環境與工作區。安裝程式會自動驗證及解壓縮，之後可重新執行以補裝。
 3. **[試算車費](#mp)** — 將範例貼到空白腳本，按 **F4** 檢查、**F5** 求解。固定費約 120，每公里約 9，18 公里約 282。按 **F1** 查閱內容說明，**Ctrl+F1** 開啟簡體中文手冊。
 
 [↑ mathParam](#mathparam)
@@ -140,7 +252,7 @@ EXE を実行すると 3 つのオプションが表示され、選択したも�
 GitHub の `Source code` には 1.4.0 で公開されたアプリのソースだけが含まれます。インストーラーには Windows の発行元署名がないため、実行前にハッシュを確認してください。
 
 1. 作業を保存して旧版を終了し、ZIP を「すべて展開」します。3 個の `.7z` は名前を変えず、展開せずに EXE と同じフォルダーに置いてください。
-2. `mathParam-1.8.0-Setup-x64.exe` を実行し「すべて」を選ぶと、PySR、AI Feynman、MP 専用の Python 実行環境とワークスペースを自動で検証・展開します。後から再実行して追加することもできます。
+2. `mathParam-1.9.0-Setup-x64.exe` を実行し「すべて」を選ぶと、PySR、AI Feynman、MP 専用の Python 実行環境とワークスペースを自動で検証・展開します。後から再実行して追加することもできます。
 3. **[運賃計算の例](#mp)** — 空のスクリプトに例を貼り付け、**F4** で確認し、**F5** で計算します。基本料金は約 120、1 km あたり約 9、18 km で約 282 です。**F1** で項目別ヘルプ、**Ctrl+F1** で中国語マニュアルを開けます。
 
 [↑ mathParam](#mathparam)
@@ -171,7 +283,7 @@ EXE를 실행하면 선택 구성 요소 세 가지가 표시됩니다. 선택�
 GitHub의 `Source code`에는 1.4.0에서 공개한 일부 앱 소스만 들어 있습니다. 설치 프로그램에는 Windows 게시자 서명이 없으므로 실행 전에 해시를 확인하세요.
 
 1. 작업을 저장하고 기존 프로그램을 종료한 뒤 ZIP의 압축을 모두 풉니다. `.7z` 파일 세 개는 이름을 바꾸거나 압축을 풀지 말고 EXE와 같은 폴더에 두세요.
-2. `mathParam-1.8.0-Setup-x64.exe`를 실행하고 **모든 구성 요소**를 선택하세요. PySR, AI Feynman, MP 전용 Python 환경과 작업 공간이 자동으로 검증되고 설치됩니다. 나중에 다시 실행해 누락된 구성 요소를 추가할 수 있습니다.
+2. `mathParam-1.9.0-Setup-x64.exe`를 실행하고 **모든 구성 요소**를 선택하세요. PySR, AI Feynman, MP 전용 Python 환경과 작업 공간이 자동으로 검증되고 설치됩니다. 나중에 다시 실행해 누락된 구성 요소를 추가할 수 있습니다.
 3. **[요금 계산 예제](#mp)** — 빈 스크립트에 예제를 붙여 넣고 **F4**로 검사한 후 **F5**로 실행하세요. 기본요금은 약 120, km당 요금은 약 9, 18 km의 요금은 약 282입니다. **F1**은 상황별 도움말을, **Ctrl+F1**은 중국어 설명서를 엽니다.
 
 [↑ mathParam](#mathparam)
@@ -202,7 +314,7 @@ Beim Start der EXE stehen drei optionale Komponenten zur Auswahl. Das Setup läd
 Die GitHub-Archive `Source code` enthalten den für 1.4.0 veröffentlichten Teil des Anwendungscodes. Prüfen Sie vor dem Start den Hashwert, da das Installationsprogramm keine Windows-Herausgebersignatur hat.
 
 1. Speichern Sie Ihre Arbeit, schließen Sie mathParam und entpacken Sie das ZIP vollständig. Lassen Sie die drei `.7z`-Dateien ungeöffnet und unter ihrem ursprünglichen Namen im Ordner der EXE.
-2. Starten Sie `mathParam-1.8.0-Setup-x64.exe` und wählen Sie **Alle Komponenten**. Das Setup prüft und entpackt PySR, AI Feynman sowie die Python-Laufzeit und den Arbeitsbereich für MP. Sie können Komponenten später mit derselben EXE nachinstallieren.
+2. Starten Sie `mathParam-1.9.0-Setup-x64.exe` und wählen Sie **Alle Komponenten**. Das Setup prüft und entpackt PySR, AI Feynman sowie die Python-Laufzeit und den Arbeitsbereich für MP. Sie können Komponenten später mit derselben EXE nachinstallieren.
 3. **[Fahrpreis berechnen](#mp)** — Kopieren Sie das Beispiel in ein leeres Skript. Prüfen Sie es mit **F4** und starten Sie die Berechnung mit **F5**. Erwartet werden etwa 120 Grundpreis und 9 pro km, also 282 für 18 km. **F1** zeigt die Kontexthilfe, **Ctrl+F1** das chinesische Handbuch.
 
 [↑ mathParam](#mathparam)
@@ -233,7 +345,7 @@ Lancez l’EXE pour choisir parmi trois composants facultatifs. Seuls les élém
 Les archives `Source code` de GitHub contiennent la partie du code de l’application publiée pour la version 1.4.0. Le programme d’installation ne porte pas de signature d’éditeur Windows. Vérifiez l’empreinte du ZIP avant de lancer l’installation.
 
 1. Enregistrez votre travail, fermez mathParam et extrayez tout le contenu du ZIP. Conservez les trois fichiers `.7z` sous leur nom d’origine à côté de l’EXE, sans les décompresser.
-2. Lancez `mathParam-1.8.0-Setup-x64.exe` et sélectionnez **Tous les composants**. Le programme vérifie et extrait PySR, AI Feynman ainsi que l’environnement Python et l’espace de travail MP. Relancez-le pour ajouter un composant manquant.
+2. Lancez `mathParam-1.9.0-Setup-x64.exe` et sélectionnez **Tous les composants**. Le programme vérifie et extrait PySR, AI Feynman ainsi que l’environnement Python et l’espace de travail MP. Relancez-le pour ajouter un composant manquant.
 3. **[Calculer le prix de la course](#mp)** — Collez l’exemple dans un script vide. Vérifiez-le avec **F4**, puis lancez le calcul avec **F5**. Le forfait est d’environ 120 et le tarif de 9 par km, soit 282 pour 18 km. **F1** ouvre l’aide contextuelle et **Ctrl+F1** le manuel en chinois.
 
 [↑ mathParam](#mathparam)
@@ -264,7 +376,7 @@ Ejecuta el EXE para elegir entre tres componentes opcionales. Solo se descargar�
 Los archivos `Source code` de GitHub contienen la parte del código de la aplicación publicada para la versión 1.4.0. El instalador carece de firma de editor de Windows. Verifica el hash del ZIP antes de instalar.
 
 1. Guarda tu trabajo, cierra mathParam y extrae todo el ZIP. Deja los tres archivos `.7z` junto al EXE sin cambiarles el nombre ni descomprimirlos.
-2. Ejecuta `mathParam-1.8.0-Setup-x64.exe` y elige **Todos los componentes**. El instalador verifica y extrae PySR, AI Feynman y el entorno y espacio de trabajo de Python para MP. Vuelve a ejecutarlo para añadir componentes.
+2. Ejecuta `mathParam-1.9.0-Setup-x64.exe` y elige **Todos los componentes**. El instalador verifica y extrae PySR, AI Feynman y el entorno y espacio de trabajo de Python para MP. Vuelve a ejecutarlo para añadir componentes.
 3. **[Calcular la tarifa](#mp)** — Pega el ejemplo en un script vacío. Usa **F4** para comprobarlo y **F5** para resolverlo. La tarifa fija será de unos 120 y la tarifa por km de 9, lo que da 282 para 18 km. **F1** abre la ayuda contextual y **Ctrl+F1** el manual en chino.
 
 [↑ mathParam](#mathparam)
@@ -295,7 +407,7 @@ Execute o EXE para escolher entre três componentes opcionais. Apenas os selecio
 Os arquivos `Source code` do GitHub contêm a parte do código do aplicativo publicada para a versão 1.4.0. O instalador não tem assinatura de editor do Windows. Confira o hash do ZIP antes de instalar.
 
 1. Salve o trabalho, feche o mathParam e extraia todo o ZIP. Mantenha os três arquivos `.7z` na pasta do EXE, com os nomes originais e sem descompactá-los.
-2. Execute `mathParam-1.8.0-Setup-x64.exe` e escolha **Todos os componentes**. O instalador verifica e extrai o PySR, o AI Feynman e o ambiente Python com a área de trabalho do MP. Execute-o novamente para adicionar componentes.
+2. Execute `mathParam-1.9.0-Setup-x64.exe` e escolha **Todos os componentes**. O instalador verifica e extrai o PySR, o AI Feynman e o ambiente Python com a área de trabalho do MP. Execute-o novamente para adicionar componentes.
 3. **[Calcular a tarifa](#mp)** — Cole o exemplo em um script vazio. Use **F4** para verificar e **F5** para calcular. A tarifa fixa fica em torno de 120 e o valor por km é 9, totalizando 282 para 18 km. **F1** abre a ajuda contextual e **Ctrl+F1** o manual em chinês.
 
 [↑ mathParam](#mathparam)
@@ -326,65 +438,41 @@ Os arquivos `Source code` do GitHub contêm a parte do código do aplicativo pub
 Архивы `Source code` на GitHub содержат часть кода приложения, опубликованную для версии 1.4.0. Установщик не имеет цифровой подписи издателя Windows. Перед установкой сверьте хеш ZIP.
 
 1. Сохраните работу, закройте mathParam и полностью распакуйте ZIP. Оставьте три файла `.7z` рядом с EXE. Не переименовывайте и не распаковывайте их.
-2. Запустите `mathParam-1.8.0-Setup-x64.exe` и выберите «Все компоненты». Установщик проверит и распакует PySR, AI Feynman, среду выполнения Python и рабочую область MP. Для добавления компонентов запустите EXE ещё раз.
+2. Запустите `mathParam-1.9.0-Setup-x64.exe` и выберите «Все компоненты». Установщик проверит и распакует PySR, AI Feynman, среду выполнения Python и рабочую область MP. Для добавления компонентов запустите EXE ещё раз.
 3. **[Рассчитать стоимость поездки](#mp)** — Вставьте пример в пустой сценарий. Нажмите **F4** для проверки и **F5** для расчёта. Базовая плата составит примерно 120, тариф за км — 9, а поездка на 18 км обойдётся в 282. **F1** открывает контекстную справку, **Ctrl+F1** — руководство на китайском языке.
 
 [↑ mathParam](#mathparam)
 
-## MP
-
-**接驳车费 · Shuttle fare**　 `fare = fixed + unit × distance`
-
-`F4` → `F5`
-
-```text
-question "Shuttle fare"
-real fixed in [0, 300] start 10
-real unit in [0, 100] start 5
-fit fare = fixed + unit * distance
-table (distance, fare) [
-  2   138
-  4   156
-  7   183
-  10  210
-  12  228
-]
-error rmse
-readout predicted = fixed + 18 * unit
-```
-
-| `fixed` | `unit` | `predicted` (18 km) | RMSE |
-| ---: | ---: | ---: | ---: |
-| 120 | 9 | 282 | 0 |
-
-[更多示例 · Examples (中文)](https://github.com/jinkuangh496/mathParam-public/tree/v1.4.0/source/mathParam/resources/examples) · [↑ mathParam](#mathparam)
-
 ## SHA-256
 
-[`mathParam-1.8.0-Setup-x64.exe`](https://github.com/jinkuangh496/mathParam-public/releases/download/v1.8.0/mathParam-1.8.0-Setup-x64.exe) · 113,509,998 bytes
+在下载目录打开 PowerShell，运行对应命令，核对输出中的 `Hash`。三个选装组件的摘要见 [1.9.0 发布页][release]。
+
+Run the matching command in your download folder and compare the `Hash` output with the value below. The [release page][release] lists the hashes for the optional components.
+
+[`mathParam-1.9.0-Setup-x64.exe`](https://github.com/jinkuangh496/mathParam-public/releases/download/v1.9.0/mathParam-1.9.0-Setup-x64.exe) · 121,165,188 bytes
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\mathParam-1.8.0-Setup-x64.exe | Format-List
+Get-FileHash -Algorithm SHA256 -LiteralPath .\mathParam-1.9.0-Setup-x64.exe | Format-List
 ```
 
 ```
-343b921685961fdd4fa2dcd34594edb2dce3c98b9943fa80d767b65f690c831e
+0ac07506c7168df1b3a03348321482cb2a95406a4f3e24532531bc34e04c28a6
 ```
 
-[`mathParam-1.8.0-Full-x64.zip`][zip] · 646,675,940 bytes
+[`mathParam-1.9.0-Full-x64.zip`][zip] · 654,331,130 bytes
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\mathParam-1.8.0-Full-x64.zip | Format-List
+Get-FileHash -Algorithm SHA256 -LiteralPath .\mathParam-1.9.0-Full-x64.zip | Format-List
 ```
 
 ```text
-e46c029fb105cb63b7e96655f814e14920d6b3755f1bd586d231783c5474d995
+7733ff60a13a8ff8fc2759fcb20c50fa80d43563eb7f1aa3c827e34f2d1041f8
 ```
 
-[`mathParam-1.8.0-ThirdParty-Sources.zip`][third-party] · 562,607,295 bytes
+[`mathParam-1.9.0-ThirdParty-Sources.zip`][third-party] · 562,607,295 bytes
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\mathParam-1.8.0-ThirdParty-Sources.zip | Format-List
+Get-FileHash -Algorithm SHA256 -LiteralPath .\mathParam-1.9.0-ThirdParty-Sources.zip | Format-List
 ```
 
 ```text
@@ -393,7 +481,7 @@ c6fd20dafe183ccb4540c01e7e40ff4df1f1109a086afb66b95987da78ca7758
 
 [简体中文](#zh-cn) · [English](#en) · [繁體中文](#zh-tw) · [日本語](#ja) · [한국어](#ko) · [Deutsch](#de) · [Français](#fr) · [Español](#es) · [Português (Brasil)](#pt-br) · [Русский](#ru)
 
-[setup]: https://github.com/jinkuangh496/mathParam-public/releases/download/v1.8.0/mathParam-1.8.0-Setup-x64.exe
-[zip]: https://github.com/jinkuangh496/mathParam-public/releases/download/v1.8.0/mathParam-1.8.0-Full-x64.zip
-[third-party]: https://github.com/jinkuangh496/mathParam-public/releases/download/v1.8.0/mathParam-1.8.0-ThirdParty-Sources.zip
-[release]: https://github.com/jinkuangh496/mathParam-public/releases/tag/v1.8.0
+[setup]: https://github.com/jinkuangh496/mathParam-public/releases/download/v1.9.0/mathParam-1.9.0-Setup-x64.exe
+[zip]: https://github.com/jinkuangh496/mathParam-public/releases/download/v1.9.0/mathParam-1.9.0-Full-x64.zip
+[third-party]: https://github.com/jinkuangh496/mathParam-public/releases/download/v1.9.0/mathParam-1.9.0-ThirdParty-Sources.zip
+[release]: https://github.com/jinkuangh496/mathParam-public/releases/tag/v1.9.0
